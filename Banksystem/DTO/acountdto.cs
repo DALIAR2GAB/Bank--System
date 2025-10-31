@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Banksystem.DTO
+{
+    public class acountdto
+    {
+        [Required, MaxLength(20)]
+        public string accountNumber { get; set; }
+        [Required]
+        [Range(0.01, double.MaxValue, ErrorMessage = "Balance must be positive.")]
+        public decimal balance { get; set; }
+        public int customerId { get; set; } // Foreign Key
+    }
+}
